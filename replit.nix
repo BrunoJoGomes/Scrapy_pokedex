@@ -1,5 +1,7 @@
 { pkgs }: {
   deps = [
+    pkgs.gdb
+    pkgs.glibcLocales
     pkgs.busybox-sandbox-shell
     pkgs.python310Full
     pkgs.replitPackages.prybar-python310

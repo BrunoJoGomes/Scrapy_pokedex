@@ -3,7 +3,9 @@
 
 # The command that runs the program. If the interpreter field is set, it will have priority and this run command will do nothing
 # -O cria arquivo de saida e reescreve por cima
-run = "scrapy runspider main.py -O saida.csv"
+# run = "scrapy runspider main.py -O pokemons.json --set  FEED_EXPORT_ENCODING=utf-8 --set FEED_EXPORT_INDENT=2"
+# run = "python pokedex.py"
+run = "python mongo.py"
 
 # The primary language of the repl. There can be others, though!
 #language = "python3"
@@ -16,7 +18,7 @@ modules = ["python-3.10"]
 # Specifies which nix channel to use when building the environment.
 [nix]
 channel = "stable-22_11"
-packages = ["gdb"]
+packages = ["gdb", "glibcLocales"]
 
 # The command to start the interpreter.
 # [interpreter]
@@ -47,3 +49,6 @@ requiredFiles = [".replit", "replit.nix", ".config", "venv"]
 
 [deployment]
 run = ["sh", "-c", "scrapy runspider main.py"]
+
+[agent]
+expertMode = true
